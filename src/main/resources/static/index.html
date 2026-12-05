@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIEVE - College Event Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #fca311;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #fca311;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #14213d, #274c77);
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #fca311;
+            color: #14213d;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #14213d;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .event-card h3 {
+            color: #274c77;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .event-card p {
+            margin: 9px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .event-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.88;
+        }
+
+        .view-btn {
+            background: #274c77;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #d62828;
+            color: white;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-container input,
+        .form-container textarea,
+        .form-container select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .form-container textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-container label {
+            font-weight: bold;
+            color: #14213d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #fca311;
+            color: #14213d;
+            font-size: 16px;
+            padding: 13px;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .student-card {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .student-card p {
+            margin: 7px 0;
+        }
+
+        footer {
+            background: #14213d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">UNIEVE</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#create-event">Create Event</a>
+            <a href="#register">Register</a>
+            <a href="#registrations">Registrations</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Discover. Participate. Celebrate.</h1>
+        <p>UNIEVE - Your College Event Management System</p>
+        <a href="#events">Explore Events</a>
+    </section>
+
+    <section id="events">
+        <h2 class="section-title">Upcoming Events</h2>
+        <div id="eventList" class="event-grid">
+            Loading events...
+        </div>
+    </section>
+
+    <section id="create-event">
+        <h2 class="section-title">Create a New Event</h2>
+
+        <div class="form-container">
+            <form id="eventForm">
+
+                <label for="eventName">Event Name</label>
+                <input type="text" id="eventName" required>
+
+                <label for="description">Description</label>
+                <textarea id="description"></textarea>
+
+                <label for="eventDate">Event Date</label>
+                <input type="date" id="eventDate" required>
+
+                <label for="venue">Venue</label>
+                <input type="text" id="venue" required>
+
+                <label for="capacity">Event Capacity</label>
+                <input type="number" id="capacity" min="1" required>
+
+                <button type="submit" class="submit-btn">
+                    Create Event
+                </button>
+
+                <p id="eventMessage" class="message"></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="register">
+        <h2 class="section-title">Student Registration</h2>
+
+        <div class="form-container">
+            <form id="registrationForm">
+
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" required>
+
+                <label for="eventId">Select Event</label>
+                <select id="eventId" required>
+                    <option value="">Select an Event</option>
+                </select>
+
+                <button type="submit" class="submit-btn">
+                    Register Now
+                </button>
+
+                <p id="message" class="message"></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="registrations">
+        <h2 class="section-title">Registered Students</h2>
+
+        <div class="form-container">
+            <label for="registrationEventSelect">
+                Select Event to View Registrations
+            </label>
+
+            <select id="registrationEventSelect">
+                <option value="">Select an Event</option>
+            </select>
+
+            <div id="studentList">
+                Select an event to view registered students.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <p>© 2026 UNIEVE | College Event Management System</p>
+    <p>Developed with ❤️ by Anushka Kumari</p>
+    </footer>
+
+    <script>
+        const API_BASE = "http://localhost:8080";
+
+        const eventList = document.getElementById("eventList");
+        const eventSelect = document.getElementById("eventId");
+        const registrationEventSelect =
+            document.getElementById("registrationEventSelect");
+        const studentList = document.getElementById("studentList");
+
+        // Helper function to create elements safely
+        function createElement(tag, text, className) {
+            const element = document.createElement(tag);
+            element.textContent = text ?? "";
+
+            if (className) {
+                element.className = className;
+            }
+
+            return element;
+        }
+
+        // Load all events
+        async function loadEvents() {
+            try {
+                const response = await fetch(`${API_BASE}/api/events`);
+
+                if (!response.ok) {
+                    throw new Error("Unable to load events.");
+                }
+
+                const events = await response.json();
+
+                eventList.replaceChildren();
+                eventSelect.replaceChildren();
+                registrationEventSelect.replaceChildren();
+
+                eventSelect.add(
+                    new Option("Select an Event", "")
+                );
+
+                registrationEventSelect.add(
+                    new Option("Select an Event", "")
+                );
+
+                if (events.length === 0) {
+                    eventList.textContent = "No events available yet.";
+                    studentList.textContent =
+                        "No events available to view registrations.";
+                    return;
+                }
+
+                events.forEach(event => {
+                    // Add event to registration dropdown
+                    eventSelect.add(
+                        new Option(event.eventName, event.id)
+                    );
+
+                    // Add event to registered students dropdown
+                    registrationEventSelect.add(
+                        new Option(event.eventName, event.id)
+                    );
+
+                    // Create event card
+                    const card = createElement("div", "", "event-card");
+
+                    card.appendChild(
+                        createElement("h3", event.eventName)
+                    );
+
+                    card.appendChild(
+                        createElement(
+                            "p",
+                            event.description || "No description provided."
+                        )
+                    );
+
+                    card.appendChild(
+                        createElement("p", `Date: ${event.eventDate}`)
+                    );
+
+                    card.appendChild(
+                        createElement("p", `Venue: ${event.venue}`)
+                    );
+
+                    card.appendChild(
+                        createElement("p", `Capacity: ${event.capacity}`)
+                    );
+
+                    const actions = createElement(
+                        "div",
+                        "",
+                        "event-actions"
+                    );
+
+                    const viewButton = createElement(
+                        "button",
+                        "View Registrations",
+                        "view-btn"
+                    );
+
+                    viewButton.type = "button";
+
+                    viewButton.addEventListener("click", () => {
+                        registrationEventSelect.value = event.id;
+                        loadStudents(event.id);
+
+                        document.getElementById("registrations")
+                            .scrollIntoView({ behavior: "smooth" });
+                    });
+
+                    const deleteButton = createElement(
+                        "button",
+                        "Delete Event",
+                        "delete-btn"
+                    );
+
+                    deleteButton.type = "button";
+
+                    deleteButton.addEventListener("click", () => {
+                        deleteEvent(event.id);
+                    });
+
+                    actions.appendChild(viewButton);
+                    actions.appendChild(deleteButton);
+                    card.appendChild(actions);
+
+                    eventList.appendChild(card);
+                });
+
+            } catch (error) {
+                eventList.textContent =
+                    "Error loading events. Please check whether the backend is running.";
+
+                console.error(error);
+            }
+        }
+
+        // Create a new event
+        document.getElementById("eventForm")
+            .addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const eventData = {
+                    eventName: document.getElementById("eventName").value,
+                    description: document.getElementById("description").value,
+                    eventDate: document.getElementById("eventDate").value,
+                    venue: document.getElementById("venue").value,
+                    capacity: Number(
+                        document.getElementById("capacity").value
+                    )
+                };
+
+                const eventMessage =
+                    document.getElementById("eventMessage");
+
+                try {
+                    const response = await fetch(`${API_BASE}/api/events`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(eventData)
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(
+                            errorData.message || "Could not create event."
+                        );
+                    }
+
+                    eventMessage.textContent = "Event created successfully!";
+                    eventMessage.style.color = "green";
+
+                    this.reset();
+                    await loadEvents();
+
+                } catch (error) {
+                    eventMessage.textContent = error.message;
+                    eventMessage.style.color = "red";
+                    console.error(error);
+                }
+            });
+
+        // Register a student for an event
+        document.getElementById("registrationForm")
+            .addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const studentName =
+                    document.getElementById("studentName").value;
+
+                const email =
+                    document.getElementById("email").value;
+
+                const course =
+                    document.getElementById("course").value;
+
+                const eventId = eventSelect.value;
+
+                const message = document.getElementById("message");
+
+                if (!eventId) {
+                    message.textContent = "Please select an event.";
+                    message.style.color = "red";
+                    return;
+                }
+
+                const studentData = {
+                    studentName: studentName,
+                    email: email,
+                    course: course
+                };
+
+                try {
+                    const response = await fetch(
+                        `${API_BASE}/api/students/register/${eventId}`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(studentData)
+                        }
+                    );
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(
+                            errorText || "Registration failed."
+                        );
+                    }
+
+                    const result = await response.json();
+
+                    message.textContent =
+                        `Registration successful! Student ID: ${result.id}`;
+
+                    message.style.color = "green";
+
+                    this.reset();
+
+                    if (
+                        registrationEventSelect.value === eventId
+                    ) {
+                        await loadStudents(eventId);
+                    }
+
+                } catch (error) {
+                    message.textContent = error.message;
+                    message.style.color = "red";
+                    console.error(error);
+                }
+            });
+
+        // Delete an event
+        async function deleteEvent(eventId) {
+            const confirmed = confirm(
+                "Are you sure you want to delete this event?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/events/${eventId}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Could not delete event. It may have registered students."
+                    );
+                }
+
+                alert("Event deleted successfully!");
+
+                studentList.textContent =
+                    "Select an event to view registered students.";
+
+                await loadEvents();
+
+            } catch (error) {
+                alert(error.message);
+                console.error(error);
+            }
+        }
+
+        // Load students registered for a particular event
+        async function loadStudents(eventId) {
+            studentList.textContent = "Loading registered students...";
+
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/students/event/${eventId}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load registered students.");
+                }
+
+                const students = await response.json();
+
+                studentList.replaceChildren();
+
+                if (students.length === 0) {
+                    studentList.textContent =
+                        "No students registered for this event yet.";
+                    return;
+                }
+
+                students.forEach(student => {
+                    const card = createElement(
+                        "div",
+                        "",
+                        "student-card"
+                    );
+
+                    card.appendChild(
+                        createElement("h3", student.studentName)
+                    );
+
+                    card.appendChild(
+                        createElement("p", `Email: ${student.email}`)
+                    );
+
+                    card.appendChild(
+                        createElement("p", `Course: ${student.course}`)
+                    );
+
+                    studentList.appendChild(card);
+                });
+
+            } catch (error) {
+                studentList.textContent = error.message;
+                console.error(error);
+            }
+        }
+
+        // Change event to view its registrations
+        registrationEventSelect.addEventListener("change", function () {
+            const selectedEventId = this.value;
+
+            if (selectedEventId) {
+                loadStudents(selectedEventId);
+            } else {
+                studentList.textContent =
+                    "Select an event to view registered students.";
+            }
+        });
+
+        // Load events when the page opens
+        loadEvents();
+    </script>
+
+</body>
+</html>
